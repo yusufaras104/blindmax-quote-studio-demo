@@ -1,0 +1,64 @@
+{
+  "schema": "blindmax.quote-studio",
+  "version": 3,
+  "quote": {
+    "id": null,
+    "meta": {
+      "number": "QA-AI-LOCAL",
+      "date": "2026-12-02",
+      "validDays": 10,
+      "currency": "TRY",
+      "language": "tr"
+    },
+    "customer": {
+      "name": "Sentetik Test",
+      "company": "",
+      "address": "",
+      "postcode": "",
+      "phone": "",
+      "email": ""
+    },
+    "items": [
+      {
+        "product": "Stor Perde",
+        "system": "",
+        "colour": "",
+        "id": "21fe4cd53e0e4e259e6536404c3f08a1",
+        "width": 100.0,
+        "height": 200.0,
+        "unitPrice": 100.0,
+        "quantity": 1,
+        "unit": "cm",
+        "floor": "",
+        "room": "",
+        "note": "",
+        "priceMode": "adet"
+      }
+    ],
+    "finance": {
+      "vatEnabled": false,
+      "vatRate": 20.0,
+      "discount": 0.0,
+      "deposit": 50.0
+    },
+    "appearance": {
+      "accent": "#89AD24",
+      "fontSize": "standard",
+      "font": "heros",
+      "showDimensions": true,
+      "showUnitPrice": true,
+      "showColour": false,
+      "showQty": true,
+      "header": "dark",
+      "logoSize": 9.0
+    },
+    "terms": {
+      "notes": "Örnek test notu.",
+      "installation": "Installation scope to be confirmed before work begins.",
+      "payment": "50% deposit before production; remaining balance payable on delivery.",
+      "delivery": "Estimated 7–14 days from deposit, subject to scheduling."
+    },
+    "skipped": [],
+    "extensions": {}
+  }
+}
