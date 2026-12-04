@@ -4,9 +4,9 @@
 
 **A quotation workspace for made-to-measure blinds and fly screens.** This repository is a public, front-end-only portfolio edition of a working internal product. It shows the interaction design with fictional data and deliberately contains no account system, API keys, database connection, AI calls, or PDF compilation service.
 
-[Explore the UI demo](index.html) · [Read the case study](CASE_STUDY.md) · [LinkedIn copy](LINKEDIN_POSTS.md)
+[Explore the live UI demo](https://yusufaras104.github.io/blindmax-quote-studio-demo/) · [Read the case study](CASE_STUDY.md) · [LinkedIn copy](LINKEDIN_POSTS.md)
 
-> **Publishing tip:** Host the contents of this folder as a separate GitHub repository. In GitHub Pages, select **Deploy from a branch → main → /(root)**. The demo then runs as a static site. Do not upload the private application folder or its `data/`, `.env.local`, `.vercel/`, backups, or production configuration.
+> **Live demo:** Published with GitHub Pages from `main` → `/(root)`. The private application folder and its `data/`, `.env.local`, `.vercel/`, backups and production configuration are outside this repository.
 
 ## The product at a glance
 
@@ -61,7 +61,6 @@ The full internal application uses Python, vanilla JavaScript and CSS, Supabase 
 ## Run locally
 
 ```bash
-cd docs
 python3 -m http.server 8766
 ```
 

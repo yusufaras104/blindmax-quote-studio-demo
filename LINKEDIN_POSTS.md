@@ -1,6 +1,6 @@
 # LinkedIn launch copy
 
-Replace `[DEMO_LINK]` and `[GITHUB_LINK]` after you publish the static demo repository. The included screenshots and generated showroom cover can be used as the post carousel.
+The included screenshots and generated showroom cover can be used as the post carousel.
 
 ## Türkçe
 
@@ -10,8 +10,8 @@ Uygulamada müşteri bilgileri, ürün ölçüleri, adet, renk, fiyat ve koşull
 
 Portfolyo için ayrıca gerçek müşteri verilerine ve sunucuya bağlanmayan, tamamen statik bir arayüz demosu hazırladım. Örnek müşteri ve fiyatlarla akışı deneyebilirsiniz.
 
-Demo: [DEMO_LINK]
-GitHub / case study: [GITHUB_LINK]
+Demo: https://yusufaras104.github.io/blindmax-quote-studio-demo/
+GitHub / case study: https://github.com/yusufaras104/blindmax-quote-studio-demo
 
 Ekran görüntüleri geliştirme sürümünden; kapak görseli AI ile üretildi. Demo verileri kurgusaldır.
 
@@ -25,8 +25,8 @@ The workspace brings customer details, dimensions, quantity, colour, pricing and
 
 I also created a static portfolio demo with fictional data. It has no accounts, backend, database or AI calls, so visitors can explore the interface safely.
 
-Demo: [DEMO_LINK]
-GitHub / case study: [GITHUB_LINK]
+Demo: https://yusufaras104.github.io/blindmax-quote-studio-demo/
+GitHub / case study: https://github.com/yusufaras104/blindmax-quote-studio-demo
 
 Product screenshots show the development build; the showroom cover is AI-generated. All demo customer and pricing data is fictional.
 
