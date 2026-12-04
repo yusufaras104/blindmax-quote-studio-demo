@@ -1,0 +1,40 @@
+# LinkedIn launch copy
+
+Replace `[DEMO_LINK]` and `[GITHUB_LINK]` after you publish the static demo repository. The included screenshots and generated showroom cover can be used as the post carousel.
+
+## Türkçe
+
+Ölçüye özel perde ve sineklik teklifleri çoğu zaman bir mesaj, ölçü fotoğrafı veya Excel listesiyle başlıyor. BlindMax Quote Studio’yu bu dağınık başlangıcı düzenlenebilir, kontrol edilebilir bir teklif akışına dönüştürmek için geliştirdim.
+
+Uygulamada müşteri bilgileri, ürün ölçüleri, adet, renk, fiyat ve koşullar tek ekranda düzenleniyor. Belge önizlemesi değişiklikleri gösteriyor; ekip teklifleri arşivleyip revize edebiliyor, görevleri takip edebiliyor. Tam sürüm LaTeX tabanlı PDF oluşturuyor ve AI önerilerini kullanıcı onayına sunuyor.
+
+Portfolyo için ayrıca gerçek müşteri verilerine ve sunucuya bağlanmayan, tamamen statik bir arayüz demosu hazırladım. Örnek müşteri ve fiyatlarla akışı deneyebilirsiniz.
+
+Demo: [DEMO_LINK]
+GitHub / case study: [GITHUB_LINK]
+
+Ekran görüntüleri geliştirme sürümünden; kapak görseli AI ile üretildi. Demo verileri kurgusaldır.
+
+#ProductDesign #WebDevelopment #LaTeX #B2BSoftware #BlindMax
+
+## English
+
+Custom blinds quotations often begin with a message, a measurement photo or a spreadsheet. I built BlindMax Quote Studio to turn that starting point into an editable, reviewable quotation workflow.
+
+The workspace brings customer details, dimensions, quantity, colour, pricing and terms into one place. Staff can inspect a live document preview, find past quotes, create revisions and coordinate follow-up tasks. The internal product compiles LaTeX PDFs and presents AI suggestions for explicit review before they affect a quote.
+
+I also created a static portfolio demo with fictional data. It has no accounts, backend, database or AI calls, so visitors can explore the interface safely.
+
+Demo: [DEMO_LINK]
+GitHub / case study: [GITHUB_LINK]
+
+Product screenshots show the development build; the showroom cover is AI-generated. All demo customer and pricing data is fictional.
+
+#ProductDesign #WebDevelopment #LaTeX #B2BSoftware
+
+## Suggested carousel order
+
+1. `showcase-photo.png` — portfolio cover, labelled “AI-generated concept image” in caption.
+2. `01-sign-in.png` — branded entrance to the workspace.
+3. `02-quote-workspace.jpg` — three-part editor and document preview.
+4. A fresh screenshot of the published `#view-dashboard` and `#view-quotes` demo views, if you want to show the portfolio-specific content.
