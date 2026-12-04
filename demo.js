@@ -40,7 +40,7 @@ function money(value) {
 function number(value) { return Math.max(0, Number(value) || 0); }
 function field(label, key, value) {
   const element = document.createElement("label");
-  element.textContent = label;
+  element.textContent = t(label);
   const input = document.createElement("input");
   input.type = "number"; input.min = "0"; input.step = key === "price" ? "0.01" : "1";
   input.value = String(value);
@@ -54,9 +54,9 @@ function renderItems() {
   items.forEach((item, index) => {
     const card = document.createElement("div"); card.className = "item";
     const head = document.createElement("div"); head.className = "item-head";
-    const name = document.createElement("input"); name.value = item.name; name.setAttribute("aria-label", `Kalem ${index + 1} adı`);
+    const name = document.createElement("input"); name.value = item.name; name.setAttribute("aria-label", uiLang === "en" ? `Item ${index + 1} name` : `Kalem ${index + 1} adı`);
     name.addEventListener("input", () => { item.name = name.value; updatePreview(); });
-    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×"; remove.title = "Kalemi kaldır"; remove.setAttribute("aria-label", `${index + 1}. kalemi kaldır`);
+    const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "×"; remove.title = t("Kalemi kaldır"); remove.setAttribute("aria-label", uiLang === "en" ? `Remove item ${index + 1}` : `${index + 1}. kalemi kaldır`);
     remove.addEventListener("click", () => { items.splice(index, 1); renderItems(); });
     head.append(name, remove);
     const fields = document.createElement("div"); fields.className = "item-fields";
@@ -80,6 +80,12 @@ function updatePreview() {
   $("paperValidity").textContent = tr ? `${$("validDays").value || 0} gün geçerli` : `Valid for ${$("validDays").value || 0} days`;
   $("dimensionHead").textContent = tr ? "Ölçü" : "Size";
   $("unitHead").textContent = tr ? "Birim" : "Unit";
+  document.querySelector('.paper thead th:first-child').textContent = tr ? "Ürün" : "Product";
+  document.querySelector('.paper thead th:nth-child(3)').textContent = tr ? "Adet" : "Qty";
+  document.querySelector('.paper thead th:last-child').textContent = tr ? "Tutar" : "Amount";
+  document.querySelector('.paper-totals > div:first-child span').textContent = tr ? "Ara toplam" : "Subtotal";
+  document.querySelector('.paper-grand span').textContent = tr ? "TOPLAM" : "TOTAL";
+  document.querySelector('.paper-note strong').textContent = tr ? "NOTLAR" : "NOTES";
   $("paperTerms").textContent = $("terms").value;
   document.querySelector(".paper").style.setProperty("--paper-accent", $("accent").value);
   $("dimensionHead").hidden = !$("showDimensions").checked;
@@ -103,20 +109,20 @@ function updatePreview() {
   $("discountAmount").textContent = `−${money(saved)}`;
   $("paperTotal").textContent = $("editorTotal").textContent = money(subtotal - saved);
 }
-$("addItem").addEventListener("click", () => { items.push({ name: "Yeni ürün", width: 1000, height: 1500, qty: 1, price: 0 }); renderItems(); });
-$("applySample").addEventListener("click", () => { items = structuredClone(initialItems); $("customer").value = "Örnek Müşteri"; $("quoteNo").value = "BM-DEMO-1042"; renderItems(); $("aiReply").textContent = "Örnek bilgiler forma yerleştirildi. Fiyatı ve diğer alanları değiştirebilirsin."; });
-$("resetDemo").addEventListener("click", () => { items = structuredClone(initialItems); [["customer", "Örnek Müşteri"], ["quoteNo", "BM-DEMO-1042"], ["language", "tr"], ["currency", "GBP"], ["discount", "10"], ["validDays", "14"], ["accent", "#96bd49"], ["terms", "Üretim süresi ölçü onayından sonra teyit edilir. Montaj ayrıca planlanır."]].forEach(([id, value]) => { $(id).value = value; }); $("showDimensions").checked = $("showUnitPrice").checked = true; $("aiReply").textContent = ""; renderItems(); });
-$("demoAsk").addEventListener("click", () => { $("aiReply").textContent = "Bu portfolyo demosunda AI servisi kapalıdır. Gerçek uygulamada öneriler uygulanmadan önce kullanıcı onayına sunulur."; });
+$("addItem").addEventListener("click", () => { items.push({ name: t("Yeni ürün"), width: 1000, height: 1500, qty: 1, price: 0 }); renderItems(); });
+$("applySample").addEventListener("click", () => { items = structuredClone(initialItems); $("customer").value = t("Örnek Müşteri"); $("quoteNo").value = "BM-DEMO-1042"; renderItems(); $("aiReply").textContent = t("Örnek bilgiler forma yerleştirildi. Fiyatı ve diğer alanları değiştirebilirsin."); });
+$("resetDemo").addEventListener("click", () => { items = structuredClone(initialItems); [["customer", t("Örnek Müşteri")], ["quoteNo", "BM-DEMO-1042"], ["language", uiLang], ["currency", "GBP"], ["discount", "10"], ["validDays", "14"], ["accent", "#96bd49"], ["terms", t("Üretim süresi ölçü onayından sonra teyit edilir. Montaj ayrıca planlanır.")]].forEach(([id, value]) => { $(id).value = value; }); $("showDimensions").checked = $("showUnitPrice").checked = true; $("aiReply").textContent = ""; renderItems(); });
+$("demoAsk").addEventListener("click", () => { $("aiReply").textContent = t("Bu portfolyo demosunda AI servisi kapalıdır. Gerçek uygulamada öneriler uygulanmadan önce kullanıcı onayına sunulur."); });
 $("downloadDemo").addEventListener("click", () => window.print());
 ["customer", "quoteNo", "language", "currency", "discount", "validDays", "accent", "showDimensions", "showUnitPrice", "terms"].forEach((id) => { $(id).addEventListener("input", updatePreview); $(id).addEventListener("change", updatePreview); });
 
 function quoteRow(quote) {
   const row = document.createElement("tr");
-  const ref = document.createElement("td"); const strong = document.createElement("strong"); strong.textContent = quote.no; const small = document.createElement("small"); small.textContent = quote.project; ref.append(strong, small); row.append(ref);
-  [quote.customer, quote.date, quote.status, quote.amount].forEach((value) => appendCell(row, value));
-  const action = document.createElement("td"); const button = document.createElement("button"); button.className = "btn outline"; button.textContent = "Aç ↗";
+  const ref = document.createElement("td"); const strong = document.createElement("strong"); strong.textContent = quote.no; const small = document.createElement("small"); small.textContent = t(quote.project); ref.append(strong, small); row.append(ref);
+  [t(quote.customer), quote.date, t(quote.status), quote.amount].forEach((value) => appendCell(row, value));
+  const action = document.createElement("td"); const button = document.createElement("button"); button.className = "btn outline"; button.textContent = t("Aç ↗");
   button.addEventListener("click", () => {
-    $("customer").value = quote.customer; $("quoteNo").value = quote.no;
+    $("customer").value = t(quote.customer); $("quoteNo").value = quote.no;
     if (quote.no === "BM-DEMO-1042") { items = structuredClone(initialItems); $("discount").value = "10"; }
     else {
       const price = Number(quote.amount.replace(/[^0-9.]/g, ""));
@@ -136,8 +142,8 @@ const latest = $("dashboardQuotes");
 sampleQuotes.slice(0, 3).forEach((quote) => {
   const line = document.createElement("div"); line.className = "quote-mini";
   const icon = document.createElement("span"); icon.textContent = "▤";
-  const detail = document.createElement("div"); const title = document.createElement("strong"); title.textContent = quote.customer;
-  const caption = document.createElement("small"); caption.textContent = `${quote.no} · ${quote.project}`;
+  const detail = document.createElement("div"); const title = document.createElement("strong"); title.textContent = t(quote.customer);
+  const caption = document.createElement("small"); caption.textContent = `${quote.no} · ${t(quote.project)}`;
   detail.append(title, caption); const amount = document.createElement("b"); amount.textContent = quote.amount;
   line.append(icon, detail, amount); latest.append(line);
 });
@@ -151,6 +157,25 @@ $("closeCode").addEventListener("click", () => codeDialog.close());
 codeDialog.addEventListener("click", (event) => { if (event.target === codeDialog) codeDialog.close(); });
 
 renderItems(); renderArchive();
+window.refreshDemoLanguage = () => {
+  const customer = $("customer");
+  if (customer.value === "Örnek Müşteri" || customer.value === "Sample Customer") customer.value = t("Örnek Müşteri");
+  const terms = $("terms");
+  const originalTerms = "Üretim süresi ölçü onayından sonra teyit edilir. Montaj ayrıca planlanır.";
+  if (terms.value === originalTerms || terms.value === uiCopy[originalTerms]) terms.value = t(originalTerms);
+  $("language").value = uiLang;
+  renderItems(); renderArchive($("archiveSearch").value);
+  latest.replaceChildren();
+  sampleQuotes.slice(0, 3).forEach(quote => {
+    const line = document.createElement("div"); line.className = "quote-mini";
+    const icon = document.createElement("span"); icon.textContent = "▤";
+    const detail = document.createElement("div"); const title = document.createElement("strong"); title.textContent = t(quote.customer);
+    const caption = document.createElement("small"); caption.textContent = `${quote.no} · ${t(quote.project)}`;
+    detail.append(title, caption); const amount = document.createElement("b"); amount.textContent = quote.amount;
+    line.append(icon, detail, amount); latest.append(line);
+  });
+};
+setUiLanguage(new URL(location.href).searchParams.get("lang"));
 const requestedPage = location.hash.replace(/^#view-/, "").replace(/^#/, "");
 go(["dashboard", "studio", "quotes", "team"].includes(requestedPage) ? requestedPage : "dashboard");
 window.addEventListener("load", () => window.scrollTo(0, 0));

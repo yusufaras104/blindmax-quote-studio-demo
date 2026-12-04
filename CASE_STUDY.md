@@ -1,4 +1,6 @@
-# Case study · From measurements to a reviewable quotation
+# Case study · Building BlindMax Quote Studio
+
+**Application source:** [`app/`](app/) · **Safe public experience:** [GitHub Pages demo](https://yusufaras104.github.io/blindmax-quote-studio-demo/)
 
 ## Context
 
@@ -6,7 +8,7 @@ BlindMax prepares custom window-covering and fly-screen quotations. A request ma
 
 ## My role
 
-I designed and built the quotation workspace, document template workflow, team functions, and public UI demonstration. This case study describes the product decisions and implementation; it does not claim that AI independently validates measurements or prices.
+I designed and built the Python application, quotation editor, LaTeX document workflow, team functions and public UI demonstration. The application source is published in this repository under `app/`; the static demo at the root is a safe, fictional experience for visitors. AI suggestions do not independently validate measurements or prices.
 
 ## The workflow
 
@@ -42,12 +44,11 @@ A manager assigns a measurement confirmation task. The assignee accepts it, comp
 
 ## Implementation boundaries
 
-The internal app has a Python server, Supabase document storage, authentication and access checks, LaTeX compilation, and provider-gated AI integration. The **public demo** has none of these services. It shows fictional content and browser-side calculations only. Its print view is a visual sample, not a server-generated LaTeX PDF.
+The application in [`app/`](app/) has a Python server, local SQLite or server-side Supabase document storage, authentication and access checks, LaTeX compilation, and provider-gated AI integration. The **GitHub Pages demo** has none of these services. It shows fictional content and browser-side calculations only. Its print view is a visual sample, not a server-generated LaTeX PDF.
 
 ## What I validated
 
-- 25 automated Python tests passed in the working application at the time of portfolio preparation.
-- The local and production application home pages returned HTTP 200 during the last verification.
-- The public demo passed a JavaScript syntax check and interactive review of dashboard navigation, edit-to-preview calculation, archive search and panel focus.
+- The application test suite covers calculations, document output, sessions, revisions, tasks, chat retention and profile approval; the commands are in the README.
+- The public demo was checked for navigation, edit-to-preview calculation, archive search and panel focus.
 
 These checks support the described flows; they are not a claim that every production scenario has been independently audited.

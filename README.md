@@ -1,75 +1,85 @@
 # BlindMax Quote Studio
 
-![BlindMax Quote Studio showroom cover](showcase-photo.png)
+![BlindMax Quote Studio portfolio cover](showcase-photo.png)
 
-**A quotation workspace for made-to-measure blinds and fly screens.** This repository is a public, front-end-only portfolio edition of a working internal product. It shows the interaction design with fictional data and deliberately contains no account system, API keys, database connection, AI calls, or PDF compilation service.
+**A working quotation platform for made-to-measure blinds and fly screens.** I built the application around the sales workflow: capture measurements, review an AI-assisted draft, edit every commercial detail, compile a LaTeX quotation, then save and revise it with a team.
 
-[Explore the live UI demo](https://yusufaras104.github.io/blindmax-quote-studio-demo/) · [Read the case study](CASE_STUDY.md) · [LinkedIn copy](LINKEDIN_POSTS.md)
+**[Explore the bilingual UI demo](https://yusufaras104.github.io/blindmax-quote-studio-demo/)** · **[Browse the application source](app/)** · **[Read the case study](CASE_STUDY.md)**
 
-> **Live demo:** Published with GitHub Pages from `main` → `/(root)`. The private application folder and its `data/`, `.env.local`, `.vercel/`, backups and production configuration are outside this repository.
+> This repository includes the application source in `app/` and a separate static GitHub Pages demo at the repository root. The Pages demo uses fictional data and does not connect to the production backend. Secrets, customer records, local databases and deployment credentials are excluded.
 
-## The product at a glance
+## What the real application does
 
-| Challenge | Product response |
+| Area | Implementation |
 | --- | --- |
-| Measurements and requests arrive as text or photos. | A guided input area feeds a reviewable quotation draft in the full product. |
-| Every order has custom dimensions, quantity, colour, pricing and terms. | A structured editor keeps those fields visible and editable. |
-| Sales staff need a document they can check before sending. | A live quotation preview follows form changes; the full product renders a LaTeX PDF. |
-| Teams revise offers over time. | The full product stores versions, allows archive search and assigns tasks. |
-| Turkish and UK customers need different quote language and currency. | Both language templates and GBP/TRY/EUR views are supported. |
+| Quote creation | Text and image input, structured line items, dimensions, quantities, colours, pricing modes and terms |
+| Human control | AI proposals are reviewed before applying and can be undone; prices remain editable |
+| Documents | English and Turkish LaTeX quotation templates, live PDF preview, PDF and `.tex` export, per-quote source editing |
+| Sales history | Searchable quote archive, revisions, JSON import/export, optimistic concurrency checks |
+| Team workflow | User roles, manager approvals, tasks, announcements, expiring team chat and readable activity history |
+| Reporting | User and manager dashboards for quotes, tasks and activity |
+| Storage | Local SQLite for development; server-side Supabase REST in deployed environments |
 
-## Explore the demo
-
-Open [`index.html`](index.html) in a browser, or serve this folder with any static file host. The navigation at the bottom switches between four views:
-
-1. **Dashboard:** sample KPIs, offer activity, tasks and recent changes.
-2. **Quote workspace:** switch between AI, editor and document focus; edit an example customer's products, dimensions, quantity and price. Totals update locally.
-3. **Quote archive:** search fictional entries by name, date or reference and open one in the editor.
-4. **Team:** a sample task board and team summary.
-
-The “AI” button explains the intended approval flow without calling a model. The code button shows an illustrative LaTeX snippet. The print control uses the browser's print dialog. Currency selection changes display symbols for the demo; **it is not an exchange-rate converter**. Refreshing resets the example.
-
-## Screenshots
-
-| Product experience | View |
-| --- | --- |
-| Branded sign-in screen | ![BlindMax Quote Studio sign-in screen](01-sign-in.png) |
-| Three-part quotation workspace with a sample customer | ![Quote editor and document preview](02-quote-workspace.jpg) |
-
-The showroom image is AI-generated portfolio artwork. The screenshots above are captures from the development build using demo content; they are not customer records. The interactive static demo is the safest public view.
-
-## Full application architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  Browser[Browser UI] --> Server[Python application server]
-  Server --> Store[(Supabase document store)]
-  Server --> PDF[Tectonic LaTeX compiler]
-  Server --> AI[Opt-in AI providers]
-  PDF --> Browser
+  UI[Browser / vanilla JS] --> API[Python HTTP application]
+  API --> Auth[Accounts and role checks]
+  API --> Domain[Quote calculation and LaTeX]
+  API --> Store[(SQLite or Supabase)]
+  API --> PDF[Tectonic PDF compiler]
+  API --> AI[Opt-in AI providers]
+  PDF --> UI
 ```
 
-The full internal application uses Python, vanilla JavaScript and CSS, Supabase REST storage, Tectonic for PDF rendering, and Vercel for deployment. Access control, quote revisions, audit events and team chat live on the server. This public edition is intentionally only HTML, CSS, JavaScript and image assets.
+- [`app/server.py`](app/server.py) handles HTTP routes, document rendering and provider integration.
+- [`app/domain.py`](app/domain.py) normalises quote data, calculates totals and produces LaTeX.
+- [`app/accounts.py`](app/accounts.py), [`app/collaboration_api.py`](app/collaboration_api.py) and [`app/feature_api.py`](app/feature_api.py) implement roles, revisions, activity, tasks and approvals.
+- [`app/workspace_store.py`](app/workspace_store.py) selects local SQLite or server-side Supabase storage.
+- [`app/static/`](app/static/) contains the actual authenticated application UI; [`index.html`](index.html), [`demo.js`](demo.js), [`i18n.js`](i18n.js) and [`demo.css`](demo.css) are the independent Pages demo.
+- [`app/tests/`](app/tests/) contains synthetic tests for pricing, document output, sessions, revisions, task completion and chat retention.
 
-## Use cases
+## Screenshots and journeys
 
-- A sales consultant receives measurements, creates a draft, checks price and wording, then exports a quotation.
-- A colleague opens a saved quote by customer name or reference, revises the price, and preserves the earlier version.
-- A manager assigns an order follow-up task and sees progress in the team dashboard.
-- A bilingual team switches quote language while retaining control over custom notes and prices.
+| Sign in | Quote workspace |
+| --- | --- |
+| ![Branded sign-in screen](01-sign-in.png) | ![Three-panel quote editor and document preview](02-quote-workspace.jpg) |
 
-## Run locally
+1. **From measurement to quote:** enter a request, inspect the proposed fields, adjust products and prices, then review the compiled document.
+2. **Revision without losing history:** search by customer or quote number, reopen a saved quote and preserve the earlier revision.
+3. **Team follow-up:** a manager assigns a task, the assignee accepts it, and both sides confirm completion.
+4. **Bilingual delivery:** choose English or Turkish for the customer-facing document. The public demo also has a TR/EN interface switch.
+
+See [the full case study](CASE_STUDY.md) for the product decisions and implementation boundaries.
+
+## Run the application locally
 
 ```bash
-python3 -m http.server 8766
+cd app
+python3 -m pip install -r requirements.txt
+python3 server.py
 ```
 
-Visit `http://127.0.0.1:8766/`. No installation or environment variables are required.
+On first start, enter a new admin password in the terminal. Open `http://127.0.0.1:8765/`. Local development uses SQLite by default. Install [Tectonic](https://tectonic-typesetting.github.io/) for PDF compilation and Poppler for PDF preview conversion. AI features require your own provider credentials and explicit user consent in the app. The environment variable names used by the server are documented in [`app/README.md`](app/README.md); **never commit secret values**.
 
-## Türkçe özet
+Run the synthetic tests:
 
-BlindMax Quote Studio, ölçüye özel perde ve sineklik tekliflerini hazırlamak için geliştirdiğim bir çalışma alanı. Bu açık portfolyo sürümü yalnızca **arayüz demosudur**. İçindeki müşteri, teklif ve fiyatlar kurgusaldır; gerçek sisteme veya veritabanına bağlanmaz. Teklif düzenleme, önizleme, arşiv araması ve ekip panelinin kullanım akışını deneyebilirsiniz.
+```bash
+cd app
+python3 -m unittest discover -s tests -v
+node --check static/app.js
+node --check static/team.js
+```
 
-## Project status
+## Explore the safe public demo
 
-The internal product is in use. The public demo is a presentation of its design and workflow, not a replacement for its authenticated service. Brand assets © BlindMax. AI-generated cover artwork is labelled as such.
+The [GitHub Pages version](https://yusufaras104.github.io/blindmax-quote-studio-demo/) has Dashboard, Quote Workspace, Archive and Team views. Switch **TR / EN** in the header. Its sample quote can be edited in the browser, with a live visual preview and browser print output. It has no account system, persistence, database, AI calls or server-side PDF generation. The sample customer names and figures are fictional.
+
+## Türkçe
+
+**BlindMax Quote Studio gerçek uygulamasının kaynak kodu bu depodaki [`app/`](app/) klasöründedir.** Ölçüye özel perde ve sineklik teklifleri hazırlamak, LaTeX/PDF çıktısı almak, teklifleri arşivleyip revize etmek ve ekip görevlerini yönetmek için geliştirdim. GitHub Pages sayfası, güvenli şekilde deneyimlenebilen ayrı bir arayüz demosudur. Sayfanın üst kısmından Türkçe veya İngilizce seçebilirsiniz. Gerçek müşteri verileri ve servis anahtarları depoya eklenmemiştir.
+
+## Portfolio notes
+
+The showroom cover is AI-generated concept artwork. Screenshots show a development build with demonstration content. Brand assets © BlindMax. This is a portfolio presentation of an evolving internal product; the public demo should not be used to prepare real customer quotations.
